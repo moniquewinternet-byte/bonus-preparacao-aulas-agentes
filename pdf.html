@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Seu bônus · Preparação pras aulas · Agentes na Prática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --azul:#0057B8;
+    --laranja:#FF6B2B;
+    --rosa:#FF3E8A;
+    --tinta:#1b2a3a;
+    --cinza:#F4F6F9;
+    --borda:#e2e7ee;
+  }
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0;padding:0}
+  html,body{background:#fff;color:var(--tinta);
+    font-family:'Inter',system-ui,Arial,sans-serif;font-size:10pt;line-height:1.5}
+  h1,h2,h3{font-family:'Chakra Petch',sans-serif;line-height:1.1;color:var(--tinta)}
+  a{color:var(--azul);text-decoration:none;font-weight:600}
+
+  .page{
+    width:210mm;height:297mm;padding:14mm 18mm;position:relative;overflow:hidden;
+    background:
+      radial-gradient(500pt 200pt at 100% 0%, rgba(255,62,138,.1), transparent 60%),
+      radial-gradient(420pt 200pt at 0% 100%, rgba(0,87,184,.09), transparent 55%),
+      #fff;
+    display:flex;flex-direction:column;
+  }
+
+  .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16pt}
+  .dots{display:flex;gap:4pt;margin-bottom:5pt}
+  .dots i{width:7pt;height:7pt;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:var(--azul)}
+  .dots i:nth-child(2){background:var(--laranja)}
+  .dots i:nth-child(3){background:var(--rosa)}
+  .marca{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:10.5pt;color:var(--tinta)}
+  .marca .reti{color:var(--rosa);letter-spacing:2pt;margin-left:3pt}
+  .top .data{font-family:'Doto',monospace;font-weight:700;font-size:9pt;color:#8092a4;letter-spacing:2pt}
+
+  .kicker{font-family:'Doto',monospace;font-weight:700;font-size:10pt;letter-spacing:3pt;
+          color:var(--azul);text-transform:uppercase;margin-bottom:6pt}
+  h1{font-size:32pt;line-height:1}
+  h1 .liga{color:var(--laranja)}
+  .bars{display:flex;gap:4pt;margin:10pt 0 14pt}
+  .bars span{height:4pt;width:24pt;border-radius:2pt}
+  .bars span:nth-child(1){background:var(--azul)}
+  .bars span:nth-child(2){background:var(--laranja)}
+  .bars span:nth-child(3){background:var(--rosa)}
+
+  .msg{font-size:12pt;color:#3a4a5c;line-height:1.45;max-width:150mm;margin-bottom:18pt}
+  .msg b{color:var(--tinta)}
+
+  .acesso{background:#fff;border:1.2pt solid var(--borda);border-radius:12pt;
+          padding:18pt 20pt;display:flex;gap:20pt;align-items:center}
+  .acesso .left{flex:1}
+  .acesso h2{font-size:18pt;margin-bottom:5pt}
+  .acesso p{margin-bottom:12pt;font-size:10pt;color:#46586b;line-height:1.45}
+  .acesso .pill{display:inline-block;background:var(--azul);color:#fff;
+                font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:11.5pt;
+                padding:9pt 20pt;border-radius:999pt;letter-spacing:.3pt;margin-bottom:7pt}
+  .acesso .pill .arrow{font-family:'Doto',monospace;font-weight:700;margin-left:5pt}
+  .acesso .linklabel{font-size:8.5pt;color:#8092a4;margin-bottom:3pt;font-style:italic}
+  .acesso .link{font-family:'Doto',monospace;font-size:10pt;letter-spacing:1pt;color:var(--tinta);word-break:break-all;font-weight:700}
+  .acesso .qrwrap{text-align:center}
+  .acesso .qr{width:105pt;height:105pt;background:#fff;border:1pt solid var(--borda);border-radius:8pt;
+              display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .acesso .qr img{width:97pt;height:97pt;display:block}
+  .acesso .qrlabel{font-family:'Doto',monospace;font-size:8pt;color:#5a6b7c;letter-spacing:1.5pt;margin-top:4pt}
+
+  .oque{margin-top:18pt;padding:14pt 18pt;border:1pt solid var(--borda);border-radius:10pt;background:var(--cinza)}
+  .oque h3{font-size:9.5pt;letter-spacing:1.8pt;color:var(--azul);text-transform:uppercase;font-weight:700;margin-bottom:8pt;font-family:'Chakra Petch',sans-serif}
+  .oque ul{padding-left:14pt;font-size:9.5pt;color:#3a4a5c;columns:2;column-gap:18pt;list-style:disc}
+  .oque li{margin:3pt 0;break-inside:avoid}
+
+  .foot{margin-top:auto;padding-top:14pt;border-top:1pt solid var(--borda);
+        display:flex;justify-content:space-between;align-items:flex-end}
+  .foot .slogan{font-size:9.5pt;color:#5a6b7c;font-style:italic}
+  .foot .ident{text-align:right}
+  .foot .ident .nome{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:11pt;color:var(--tinta)}
+  .foot .ident .handle{font-family:'Doto',monospace;font-size:9pt;color:#5a6b7c;letter-spacing:1.5pt;margin-top:2pt}
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="top">
+    <div>
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="marca">@moniquetecnologia <span class="reti">•••</span></div>
+    </div>
+    <div class="data">BÔNUS · TURMA 4</div>
+  </div>
+
+  <div class="kicker">Agentes na Prática</div>
+  <h1>Preparação <span class="liga">pras aulas.</span></h1>
+  <div class="bars"><span></span><span></span><span></span></div>
+
+  <p class="msg">Que bom que você está aqui. Esse bônus é um guia com <b>9 sistemas curtos</b> pra você fazer entre o workshop e a aula 1 dos Agentes, no seu ritmo, pra chegar com base.</p>
+
+  <div class="acesso">
+    <div class="left">
+      <h2>Acesse pelo link</h2>
+      <p>Você vai pra um guia gamificado com 9 sistemas abertos, prompts prontos pra copiar, progresso salvo no navegador e canal direto comigo pra tirar dúvida.</p>
+      <span class="pill">Abrir o guia <span class="arrow">&rsaquo;</span></span>
+      <div class="linklabel">ou digite no navegador:</div>
+      <div class="link">https://preparacao.moniquetecnologia.com.br</div>
+    </div>
+    <div class="qrwrap">
+      <div class="qr">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=https%3A%2F%2Fpreparacao.moniquetecnologia.com.br%2F&margin=0" alt="QR code">
+      </div>
+      <div class="qrlabel">ESCANEIA</div>
+    </div>
+  </div>
+
+  <div class="oque">
+    <h3>O que tem dentro</h3>
+    <ul>
+      <li>Guia do workshop à mão</li>
+      <li>Seu setup conferido</li>
+      <li>Resumo da sua manhã</li>
+      <li>Resposta pra WhatsApp difícil</li>
+      <li>Pré-reunião com contexto</li>
+      <li>Revisor antes de enviar</li>
+      <li>Áudio que vira tarefa</li>
+      <li>Semana em uma página</li>
+      <li>Sua identidade visual</li>
+      <li>Canal direto comigo pra ir além</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    <div class="slogan">tecnologia na prática. resultados na vida.</div>
+    <div class="ident">
+      <div class="nome">Monique Wasserman</div>
+      <div class="handle">@MONIQUETECNOLOGIA</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
