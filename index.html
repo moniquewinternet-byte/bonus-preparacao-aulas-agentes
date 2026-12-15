@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preparação pras aulas · Bônus · Agentes na Prática</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Doto:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --azul:#0057B8;
+    --laranja:#FF6B2B;
+    --rosa:#FF3E8A;
+    --verde:#1e9e5a;
+    --tinta:#1b2a3a;
+    --cinza:#F4F6F9;
+    --cinza2:#eaeef4;
+    --borda:#e2e7ee;
+    --suave:0 10px 30px rgba(20,38,60,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 400px at 100% -10%, rgba(255,62,138,.06), transparent 60%),
+      radial-gradient(1000px 420px at -10% 0%, rgba(0,87,184,.06), transparent 55%),
+      #fff;
+    color:var(--tinta);
+    font-family:'Inter',system-ui,Arial,sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:28px 20px 72px}
+  h1,h2,h3,h4{font-family:'Chakra Petch',sans-serif;line-height:1.2;color:var(--tinta)}
+  a{color:var(--azul);text-decoration:none;font-weight:600}
+  a:hover{text-decoration:underline}
+  p{margin:0 0 12px}
+  ol,ul{margin:0 0 12px;padding-left:22px}
+  li{margin:6px 0}
+
+  .card{background:#fff;border:1.5px solid var(--borda);border-radius:20px;box-shadow:var(--suave)}
+
+  .header{padding:24px 26px 28px;margin-bottom:14px}
+  .dots{display:flex;gap:7px;margin-bottom:18px}
+  .dots i{width:12px;height:12px;border-radius:50%;display:block}
+  .dots i:nth-child(1){background:var(--azul)}
+  .dots i:nth-child(2){background:var(--laranja)}
+  .dots i:nth-child(3){background:var(--rosa)}
+  .kicker{font-family:'Doto',monospace;font-weight:700;font-size:13px;letter-spacing:3px;
+          color:var(--azul);text-transform:uppercase;margin-bottom:8px}
+  .header h1{font-size:34px;margin:0 0 6px}
+  .bars{display:flex;gap:6px;margin:12px 0 14px}
+  .bars span{height:5px;width:34px;border-radius:3px}
+  .bars span:nth-child(1){background:var(--azul)}
+  .bars span:nth-child(2){background:var(--laranja)}
+  .bars span:nth-child(3){background:var(--rosa)}
+  .sub{font-size:16px;color:#46586b;margin:0}
+  .intro{font-size:15px;color:#3a4a5c;margin:14px 0 0}
+
+  .prog{display:flex;align-items:center;gap:14px;margin:18px 0 6px;padding:14px 18px;
+        border-radius:14px;border:1.5px solid var(--borda);background:#fff}
+  .proginfo{flex:1;min-width:140px}
+  .progtxt{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;color:var(--tinta)}
+  .progsub{font-size:13px;color:#5a6b7c;margin-top:2px}
+  .lights{display:flex;gap:8px;flex-wrap:wrap}
+  .lights i{width:14px;height:14px;border-radius:50%;background:var(--cinza2);
+            border:1.5px solid var(--borda);display:block;transition:.25s}
+  .lights i.on{background:var(--verde);border-color:var(--verde);box-shadow:0 0 0 3px rgba(30,158,90,.15)}
+
+  .diff{padding:18px 22px;margin:14px 0}
+  .diff h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;font-family:'Chakra Petch',sans-serif;
+            color:var(--azul);margin:0 0 12px;font-weight:700}
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .trio .cel{border:1.5px solid var(--borda);border-radius:12px;padding:12px 14px;background:#fff}
+  .trio .cel h4{margin:0 0 6px;font-size:15px;color:var(--azul)}
+  .trio .cel p{margin:0;font-size:13px;color:#3a4a5c;line-height:1.5}
+  @media(max-width:620px){.trio{grid-template-columns:1fr}}
+
+  .step{margin:14px 0;transition:.3s}
+  .step .head{display:flex;align-items:center;gap:14px;padding:18px 22px;flex-wrap:wrap}
+  .step .num{font-family:'Doto',monospace;font-weight:700;font-size:16px;color:#fff;
+       background:var(--azul);border-radius:11px;min-width:44px;height:44px;
+       display:inline-flex;align-items:center;justify-content:center;transition:.25s}
+  .step .title{flex:1;min-width:0}
+  .step .title h2{font-size:20px;margin:0}
+  .step .title .when{font-size:13px;color:#5a6b7c;margin-top:2px;font-family:'Inter',sans-serif;font-weight:400}
+  .step .body{padding:4px 22px 22px}
+
+  .step.done .num{background:var(--verde)}
+  .step.done{border-color:#bde3cc}
+  .step.done .doneflag{display:inline-flex}
+  .doneflag{display:none;align-items:center;gap:6px;font-size:12.5px;color:var(--verde);
+            padding:4px 10px;border-radius:999px;background:#e6f5ec;
+            border:1.5px solid #bde3cc;font-family:'Inter',sans-serif;font-weight:600}
+
+  .mark{display:inline-flex;align-items:center;gap:9px;background:var(--azul);color:#fff;
+        font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:14.5px;
+        padding:11px 20px;border-radius:12px;border:none;cursor:pointer;margin-top:12px;transition:.15s}
+  .mark:hover{filter:brightness(.95)}
+  .mark .ck{width:16px;height:16px;border:2px solid rgba(255,255,255,.7);border-radius:4px;display:inline-block;position:relative}
+  .step.done .mark{background:var(--verde)}
+  .step.done .mark .ck{background:#fff;border-color:#fff}
+  .step.done .mark .ck::after{content:"";position:absolute;top:1px;left:4px;width:4px;height:9px;
+            border:solid var(--verde);border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+  .frase{font-family:'Chakra Petch',sans-serif;font-size:18px;font-weight:600;color:var(--tinta);
+         background:var(--cinza);border-left:6px solid var(--rosa);border-radius:12px;
+         padding:14px 18px;margin:4px 0 14px}
+
+  .promptcard{border:1.5px solid var(--borda);border-radius:14px;overflow:hidden;margin:12px 0;background:#fff}
+  .promptbar{display:flex;justify-content:space-between;align-items:center;gap:10px;
+             background:var(--cinza);padding:9px 14px;border-bottom:1.5px solid var(--borda)}
+  .plabel{font-family:'Doto',monospace;font-size:12.5px;font-weight:700;letter-spacing:1.5px;color:#46586b}
+  .copybtn{background:var(--azul);color:#fff;border:none;border-radius:9px;cursor:pointer;
+           font-family:'Inter',sans-serif;font-weight:600;font-size:13px;padding:7px 14px;white-space:nowrap}
+  .copybtn:hover{filter:brightness(.95)}
+  .copybtn.ok{background:var(--verde)}
+  pre.prompt{margin:0;padding:14px 16px;white-space:pre-wrap;word-wrap:break-word;
+             font-family:'Inter',sans-serif;font-size:14px;line-height:1.55;color:var(--tinta)}
+
+  .ganha{margin:10px 0 0;font-size:13.5px;color:#3a4a5c;background:#fff8e6;
+         padding:10px 14px;border-radius:10px;border-left:4px solid var(--laranja)}
+  .ganha b{color:#5a4420}
+
+  .linklarge{display:inline-flex;align-items:center;gap:10px;background:var(--laranja);color:#fff;
+       font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;
+       padding:12px 20px;border-radius:12px;text-decoration:none;margin:4px 0 10px;transition:.15s}
+  .linklarge:hover{filter:brightness(.95);text-decoration:none}
+
+  .nota{background:var(--cinza);border:1.5px solid var(--borda);border-left:5px solid var(--rosa);
+        border-radius:12px;padding:12px 16px;font-size:14px;color:#3a4a5c;margin:10px 0}
+  .dica{background:#fff8e6;border:1.5px solid #ffe3a3;border-left:5px solid var(--laranja);
+        border-radius:12px;padding:12px 16px;font-size:14px;color:#5a4420;margin:10px 0}
+
+  .checklist{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+  .citem{display:flex;gap:12px;padding:12px 14px;border:1.5px solid var(--borda);border-radius:12px;background:#fff}
+  .citem .n{font-family:'Doto',monospace;font-weight:700;color:var(--laranja);font-size:16px;min-width:22px}
+  .citem p{margin:0;font-size:14.5px;color:#3a4a5c}
+  .citem b{color:var(--tinta)}
+
+  .cta{padding:24px 26px;margin-top:18px;background:linear-gradient(180deg,#fff,var(--cinza));
+       border:1.5px solid var(--borda);border-left:6px solid var(--laranja);border-radius:20px}
+  .cta h2{font-size:20px;margin:0 0 8px}
+  .cta p{font-size:14.5px;color:#3a4a5c;margin:0 0 14px}
+  .cta .btn{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#fff;
+            font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:15px;
+            padding:12px 20px;border-radius:12px;text-decoration:none;transition:.15s}
+  .cta .btn:hover{filter:brightness(.95);text-decoration:none}
+  .cta .btn svg{width:18px;height:18px;fill:#fff}
+
+  .final{margin-top:18px;padding:30px 26px;border:2px solid var(--verde);border-radius:20px;
+         background:linear-gradient(180deg,#f0fbf4,#fff);text-align:center;display:none}
+  .final.on{display:block;animation:pop .4s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+  .final h2{font-size:26px;margin:0 0 8px;color:var(--tinta)}
+  .final p{font-size:15px;color:#3a4a5c;margin:0 auto 14px;max-width:460px}
+  .final .next{display:inline-block;padding:10px 20px;border-radius:999px;
+            background:#fff;border:1.5px solid var(--verde);font-family:'Doto',monospace;
+            font-weight:700;letter-spacing:2px;color:var(--verde);font-size:14px}
+
+  .reset{margin-top:20px;text-align:center}
+  .reset button{background:transparent;border:none;color:#9aa6b5;cursor:pointer;
+            font-family:'Inter',sans-serif;font-size:12.5px;text-decoration:underline}
+
+  .foot{margin-top:22px;padding:22px 26px}
+  .footbars{display:flex;gap:6px;margin-bottom:12px}
+  .footbars span{height:5px;width:40px;border-radius:3px}
+  .footbars span:nth-child(1){background:var(--azul)}
+  .footbars span:nth-child(2){background:var(--laranja)}
+  .footbars span:nth-child(3){background:var(--rosa)}
+  .assinatura{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:16px;color:var(--tinta)}
+  .assinatura .reti{color:var(--rosa);letter-spacing:2px}
+  .slogan{font-size:13px;color:#5a6b7c;margin-top:4px}
+
+  @media(max-width:560px){
+    .header h1{font-size:26px}
+    .wrap{padding:20px 15px 56px}
+    .step .head,.step .body,.header,.diff,.foot,.prog,.final,.cta{padding-left:18px;padding-right:18px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="card header">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="kicker">Bônus · Agentes na Prática</div>
+    <h1>Preparação pras aulas</h1>
+    <div class="bars"><span></span><span></span><span></span></div>
+    <p class="sub">9 sistemas pra fazer entre o workshop e a aula 1, no seu ritmo.</p>
+    <p class="intro">São uns 20 dias entre o workshop e a aula 1 dos Agentes. Este guia é dividido em 9 sistemas curtos, abertos (dá pra fazer na ordem que você quiser). Cada um você lê, faz, e marca como feito. O que você já cumpriu fica salvo neste navegador, então dá pra fechar e voltar depois. Tem prompt pronto pra copiar em quase todos.</p>
+  </div>
+
+  <!-- PROGRESSO -->
+  <div class="prog">
+    <div class="proginfo">
+      <div class="progtxt" id="progtxt">0 de 9 sistemas ligados</div>
+      <div class="progsub">a gente se vê dia 12/01/2027, aula 1</div>
+    </div>
+    <div class="lights" id="lights"></div>
+  </div>
+
+  <!-- CARD INFORMATIVO: CLAUDE vs CODE vs DUET -->
+  <div class="card diff">
+    <h3>Pra situar: Claude, Claude Code, Duet</h3>
+    <div class="trio">
+      <div class="cel">
+        <h4>Claude</h4>
+        <p>O que você já usa. Web, app, extensão do Chrome. É onde todos os sistemas abaixo acontecem.</p>
+      </div>
+      <div class="cel">
+        <h4>Claude Code</h4>
+        <p>Um app que você instala no computador. Enxerga suas pastas e arquivos. A gente instala junto na aula 3 dos Agentes.</p>
+      </div>
+      <div class="cel">
+        <h4>Claude Duet</h4>
+        <p>O agente proativo. Age antes de você chamar. Tem bônus próprio: <a href="https://moniquewinternet-byte.github.io/bonus-duet-agentes/" target="_blank" rel="noopener">abrir</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============= SISTEMA 01 ============= -->
+  <section class="card step" data-step="1">
+    <div class="head">
+      <span class="num">01</span>
+      <div class="title">
+        <h2>Abre o guia do workshop</h2>
+        <div class="when">o atalho dos prompts que você já tem</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>Todos os prompts que a gente usou ao vivo estão lá, organizados pra você achar na hora que precisar. Antes de começar qualquer coisa deste guia, abre e deixa num favorito no celular e no computador.</p>
+      <a class="linklarge" href="https://promptsworkshop.moniquetecnologia.com.br" target="_blank" rel="noopener">abrir o guia do workshop →</a>
+      <button class="mark" onclick="feito(1)"><span class="ck"></span> Abri e salvei nos favoritos</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 02 (SETUP, SUBIU DO FIM) ============= -->
+  <section class="card step" data-step="2">
+    <div class="head">
+      <span class="num">02</span>
+      <div class="title">
+        <h2>Confere seu setup</h2>
+        <div class="when">base pros sistemas que vêm a seguir</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>3 coisas que precisam estar prontas antes das rotinas, porque todos os prompts a seguir pedem alguma delas. Se faltou alguma, resolve agora, é rápido.</p>
+      <div class="checklist">
+        <div class="citem"><span class="n">1.</span><p><b>Extensão do Chrome instalada e fixada.</b> Se perdeu no workshop, instala agora. É o Claude dentro do Gmail, Instagram, qualquer aba.</p></div>
+        <div class="citem"><span class="n">2.</span><p><b>Project da sua empresa criado no Claude</b>, com os 3 PDFs do dever de casa dentro: Empresa, Público, Tom de voz. É nesse Project que você vai colar os prompts das rotinas.</p></div>
+        <div class="citem"><span class="n">3.</span><p><b>Uma pasta vazia no seu computador chamada "segundo cérebro".</b> Pode ser em Documentos, Desktop, OneDrive, onde você achar. É onde o Claude Code vai ler os seus arquivos na aula 3. Deixa criada.</p></div>
+        <div class="citem"><span class="n">4.</span><p><b>Seus conectores Google ativados no Claude</b> (Agenda, Gmail, Drive). Em Configurações, Conectores, Google. Várias rotinas abaixo pedem pro Claude ler da sua agenda e e-mail direto, sem você precisar colar nada.</p></div>
+      </div>
+      <div class="dica">Se você usa outras ferramentas que pedem conta (análise de dados, banco de dados, publicação), aproveita os dias livres pra deixar as contas criadas e os logins num gerenciador. Facilita quando aparecer no meio de uma aula.</div>
+      <button class="mark" onclick="feito(2)"><span class="ck"></span> Setup conferido</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 03 (ROTINA 1) ============= -->
+  <section class="card step" data-step="3">
+    <div class="head">
+      <span class="num">03</span>
+      <div class="title">
+        <h2>Resumo da manhã</h2>
+        <div class="when">rotina diária, ao sentar pra começar o dia</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p class="frase">Começa o dia com clareza.</p>
+      <p>Dentro do Project da sua empresa, pede pro Claude ler sua agenda do Google direto.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PROMPT · RESUMO DA MANHÃ</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+<pre class="prompt">Olha minha agenda de hoje pelo conector do Google.
+
+Me responde 3 coisas, uma por vez:
+1. As 3 coisas que mais pedem atenção minha hoje
+2. Onde a minha energia precisa ir
+3. O que dá pra delegar, adiar ou cancelar
+
+Usa o que você sabe do meu negócio pra priorizar.</pre>
+      </div>
+      <div class="ganha"><b>O que você ganha:</b> abre o dia decidindo, não reagindo.</div>
+      <button class="mark" onclick="feito(3)"><span class="ck"></span> Rodei pelo menos uma vez</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 04 (ROTINA 2) ============= -->
+  <section class="card step" data-step="4">
+    <div class="head">
+      <span class="num">04</span>
+      <div class="title">
+        <h2>Resposta pra WhatsApp difícil</h2>
+        <div class="when">quando a mensagem te trava</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>Cliente chateado, parceiro cobrando, convite que você quer recusar. Cola no Project da empresa, pede duas versões no seu tom.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PROMPT · WHATSAPP DIFÍCIL</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+<pre class="prompt">Essa mensagem chegou pra mim: [cola a mensagem]
+
+Contexto: [em 1 linha, quem é a pessoa e o que eu quero com ela]
+
+Me escreve 2 versões da resposta, usando meu tom de voz:
+1. Uma mais firme, que mantém a posição
+2. Uma mais acolhedora, que preserva a relação
+
+Em cada uma, me diz em uma linha qual a intenção por trás da escolha.</pre>
+      </div>
+      <div class="ganha"><b>O que você ganha:</b> sai da paralisia. Você escolhe a que soa mais sua e envia.</div>
+      <button class="mark" onclick="feito(4)"><span class="ck"></span> Rodei pelo menos uma vez</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 05 (ROTINA 3) ============= -->
+  <section class="card step" data-step="5">
+    <div class="head">
+      <span class="num">05</span>
+      <div class="title">
+        <h2>Pré-reunião</h2>
+        <div class="when">antes de qualquer reunião que importa</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>Chega na reunião sabendo o que pode vir e o que você quer dela.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PROMPT · PRÉ-REUNIÃO</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+<pre class="prompt">Olha minha próxima reunião na agenda do Google, com [nome ou empresa].
+
+Pelos e-mails trocados com essa pessoa no Gmail, puxa o contexto e me ajuda com 3 coisas:
+1. 5 perguntas que eu deveria estar pronto pra ouvir
+2. 3 perguntas que eu deveria fazer
+3. 1 coisa que, se eu sair daí sem ter decidido, a reunião foi perdida</pre>
+      </div>
+      <div class="ganha"><b>O que você ganha:</b> chega sabendo o que esperar.</div>
+      <button class="mark" onclick="feito(5)"><span class="ck"></span> Rodei pelo menos uma vez</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 06 (ROTINA 4) ============= -->
+  <section class="card step" data-step="6">
+    <div class="head">
+      <span class="num">06</span>
+      <div class="title">
+        <h2>Revisor antes de enviar</h2>
+        <div class="when">e-mail importante, proposta, post, bio</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>Antes de apertar enviar, passa pelo Claude pra ver o que você não está vendo.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PROMPT · REVISOR</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+<pre class="prompt">Esse é o texto que eu vou mandar: [cola o texto]
+Vai pra: [quem vai ler]. Objetivo: [o que eu quero que aconteça].
+
+Me responde 3 coisas:
+1. O que pode ser mal interpretado
+2. O que dá pra cortar sem perder o recado
+3. Uma versão revisada no meu tom de voz, mantendo a intenção</pre>
+      </div>
+      <div class="ganha"><b>O que você ganha:</b> menos mensagem mal interpretada depois.</div>
+      <button class="mark" onclick="feito(6)"><span class="ck"></span> Rodei pelo menos uma vez</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 07 (ROTINA 5) ============= -->
+  <section class="card step" data-step="7">
+    <div class="head">
+      <span class="num">07</span>
+      <div class="title">
+        <h2>Áudio em tarefa</h2>
+        <div class="when">depois de reunião, cliente, ou ideia andando na rua</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>Abre uma conversa dentro do Project da sua empresa, aperta o microfone do Claude e fala por 2 a 3 minutos. Depois cola o prompt.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PROMPT · ÁUDIO EM TAREFA</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+<pre class="prompt">Baseado no que eu acabei de falar aqui, me devolve 3 coisas em lista:
+
+1. As decisões que eu tomei falando
+2. As tarefas que saíram daí, com responsável (eu, time, cliente) e prazo quando for possível identificar
+3. O que ficou em aberto e precisa de resposta de outra pessoa</pre>
+      </div>
+      <div class="ganha"><b>O que você ganha:</b> ideia falada vira lista: decisões, tarefas e pendências separadas.</div>
+      <button class="mark" onclick="feito(7)"><span class="ck"></span> Rodei pelo menos uma vez</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 08 (ROTINA 6) ============= -->
+  <section class="card step" data-step="8">
+    <div class="head">
+      <span class="num">08</span>
+      <div class="title">
+        <h2>Semana em uma página</h2>
+        <div class="when">todo domingo à noite, ou na segunda bem cedo</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>15 minutos pra desenhar a semana. O Claude puxa agenda e e-mails direto, você só fala a intenção.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PROMPT · SEMANA EM UMA PÁGINA</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+<pre class="prompt">Olha minha agenda da próxima semana no Google e os e-mails dos últimos 7 dias no Gmail.
+
+Me ajuda a desenhar a semana:
+1. No máximo 3 prioridades por dia (se tiver mais, você propõe o que fica pra depois)
+2. Um "bloco de foco" de 2h por dia, no horário que faz sentido com a minha agenda
+3. O que, se eu entregar nesta semana, vai me fazer chegar na sexta sentindo que valeu a pena
+
+Se tiver promessa aberta pra alguém nos e-mails, inclui.</pre>
+      </div>
+      <div class="ganha"><b>O que você ganha:</b> chega na sexta sabendo o que entregou.</div>
+      <button class="mark" onclick="feito(8)"><span class="ck"></span> Rodei pelo menos uma vez</button>
+    </div>
+  </section>
+
+  <!-- ============= SISTEMA 09 (IDENTIDADE VISUAL) ============= -->
+  <section class="card step" data-step="9">
+    <div class="head">
+      <span class="num">09</span>
+      <div class="title">
+        <h2>Sua identidade visual</h2>
+        <div class="when">pra chegar com base na aula 1</div>
+      </div>
+      <span class="doneflag">✓ feito</span>
+    </div>
+    <div class="body">
+      <p>A aula 1 dos Agentes trabalha a sua identidade no Claude Design. Quem chega com paleta, fontes e referências já pensadas, sai da aula com entrega pronta pra usar.</p>
+      <p>Abre uma conversa nova dentro do Project da sua empresa e cola o prompt. O Claude vai te entrevistar em 7 perguntas e devolver o documento pronto.</p>
+      <div class="promptcard">
+        <div class="promptbar"><span class="plabel">PROMPT · IDENTIDADE VISUAL</span><button class="copybtn" onclick="copyPrompt(this)">Copiar</button></div>
+<pre class="prompt">Você vai me ajudar a traduzir a minha marca em uma identidade visual pra eu chegar na aula 1 dos Agentes com base.
+
+Me entreviste em 7 perguntas, uma por vez, esperando minha resposta antes de passar pra próxima:
+
+1. Em uma frase, o que a sua marca faz pra quem.
+2. 3 palavras que descrevem o jeito dela.
+3. 2 ou 3 marcas de referência (de qualquer setor) que você admira visualmente e por quê.
+4. Que sensação alguém precisa ter ao ver seu conteúdo.
+5. Seu visual é mais sério ou mais brincalhão, mais clássico ou mais moderno, mais quente ou mais frio.
+6. Cores que você já usa, cores que já descartou, e o motivo de cada escolha.
+7. Já tem logo? Se sim, descreve em uma linha.
+
+No fim, me devolve um documento com:
+- Essência da marca em 3 palavras-chave.
+- Paleta sugerida: 3 a 5 cores com nome, código hex e o papel de cada uma (base, destaque, acento).
+- Par de fontes sugerido: uma pra título, uma pra corpo, com o motivo da escolha.
+- 3 referências visuais que você recomenda eu buscar.
+- Um parágrafo descrevendo o tom visual pra guiar a próxima etapa.
+
+Pergunta antes de inventar.</pre>
+      </div>
+      <div class="nota">Salva o documento final num arquivo (Word, PDF ou cola num doc do Drive). Na aula 1 a gente vai usar ele pra criar a skill de identidade visual no Claude Design.</div>
+      <button class="mark" onclick="feito(9)"><span class="ck"></span> Documento salvo</button>
+    </div>
+  </section>
+
+  <!-- CTA WHATSAPP -->
+  <div class="card cta">
+    <h2>Pra ir além</h2>
+    <p>Me chama no WhatsApp e a gente vê juntos como adaptar um dos sistemas pro seu caso, montar um novo do zero, ou destravar uma situação específica.</p>
+    <a class="btn" href="https://wa.me/5511955062979?text=quero%20ir%20al%C3%A9m%20na%20prepara%C3%A7%C3%A3o%20pras%20aulas" target="_blank" rel="noopener">Me chama no WhatsApp</a>
+  </div>
+
+  <!-- TELA FINAL -->
+  <div class="final" id="final">
+    <h2>Pronto, 9 de 9</h2>
+    <p>Guia salvo, setup pronto, 6 rotinas rodadas, identidade pensada. Chega na aula 1 com base. A gente se vê dia 12/01/2027.</p>
+    <div class="next">PRÓXIMA PARADA · 12/01/27</div>
+  </div>
+
+  <div class="reset"><button onclick="resetar()">zerar progresso neste navegador</button></div>
+
+  <div class="card foot">
+    <div class="footbars"><span></span><span></span><span></span></div>
+    <div class="assinatura">@moniquetecnologia <span class="reti">•••</span></div>
+    <div class="slogan">tecnologia na prática. resultados na vida.</div>
+  </div>
+
+</div>
+
+<script>
+  const CHAVE = 'pre-onboarding-agentes-v2';
+  const TOTAL = 9;
+
+  function estado(){
+    try{ return JSON.parse(localStorage.getItem(CHAVE)) || {}; }catch(e){ return {}; }
+  }
+  function salvar(e){ localStorage.setItem(CHAVE, JSON.stringify(e)); }
+
+  function pintarLuzes(e){
+    const box = document.getElementById('lights');
+    box.innerHTML = '';
+    let ligados = 0;
+    for(let i=1;i<=TOTAL;i++){
+      const dot = document.createElement('i');
+      if(e['p'+i]){ dot.classList.add('on'); ligados++; }
+      box.appendChild(dot);
+    }
+    document.getElementById('progtxt').textContent = ligados + ' de ' + TOTAL + ' sistemas ligados';
+    document.getElementById('final').classList.toggle('on', ligados === TOTAL);
+  }
+
+  function renderizar(){
+    const e = estado();
+    document.querySelectorAll('.step').forEach((el, idx)=>{
+      const n = idx+1;
+      el.classList.toggle('done', !!e['p'+n]);
+    });
+    pintarLuzes(e);
+  }
+
+  function feito(n){
+    const e = estado();
+    e['p'+n] = !e['p'+n];
+    salvar(e);
+    renderizar();
+    if(Object.keys(e).filter(k=>e[k]).length === TOTAL){
+      setTimeout(()=>document.getElementById('final').scrollIntoView({behavior:'smooth', block:'center'}), 200);
+    }
+  }
+
+  function resetar(){
+    if(!confirm('Zerar o seu progresso neste navegador?')) return;
+    localStorage.removeItem(CHAVE);
+    renderizar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function flash(btn, txt){
+    const old = btn.textContent;
+    btn.textContent = txt;
+    btn.classList.add('ok');
+    setTimeout(()=>{ btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+  }
+  function copyPrompt(btn){
+    const t = btn.closest('.promptcard').querySelector('.prompt').innerText;
+    navigator.clipboard.writeText(t).then(()=>flash(btn,'Copiado ✓'))
+      .catch(()=>{window.getSelection().selectAllChildren(btn.closest('.promptcard').querySelector('.prompt'));});
+  }
+
+  renderizar();
+</script>
+</body>
+</html>
